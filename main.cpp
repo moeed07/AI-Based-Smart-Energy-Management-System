@@ -49,3 +49,115 @@ void loadInitialGrid(Gridstorage& storage, Usageanalytics& analytics, Loadoptimi
     storage.addEnergyLog(Energylog(103, "09:00 AM", 310.0)); // appends Energylog to Dynamic Array in Gridstorage.cpp
     storage.addEnergyLog(Energylog(104, "09:00 AM", 140.0)); // appends Energylog to Dynamic Array in Gridstorage.cpp
 }
+int main()
+{
+    Gridstorage storage; // object of Gridstorage from Gridstorage.h
+    Usageanalytics analytics; // object of Usageanalytics from Usageanalytics.h
+    Loadoptimizer optimizer; // object of Loadoptimizer from Loadoptimizer.h
+    loadInitialGrid(storage, analytics, optimizer);
+
+    int choice = 0;
+    while (choice != 9)
+    {
+        cout << "EnergyMind Smart Energy Management" << endl;
+        cout << "1. Display All Grid Zones (Hash Table)" << endl;
+        cout << "2. Add New Energy Reading & Detect Spike (Dynamic Array)" << endl;
+        cout << "3. View Energy Logs for a Zone (Dynamic Array)" << endl;
+        cout << "4. Search Archived Zone by ID (BST)" << endl;
+        cout << "5. View Usage Ranking & Range Query (AVL Tree)" << endl;
+        cout << "6. View Highest Load Zone (Max-Heap)" << endl;
+        cout << "7. View Power Grid Connections (Weighted Graph)" << endl;
+        cout << "8. Run AI Load Distribution Recommendation (Graph + Heap)" << endl;
+        cout << "9. Exit" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            storage.displayAllZones(); // calls Hash Table display in Gridstorage.cpp
+        }
+        else if (choice == 2)
+        {
+            int id;
+            string time;
+            double kwh;
+            cout << "Enter Zone ID: ";
+            cin >> id;
+            Gridzone* zone = storage.findZone(id); // looks up Gridzone pointer in Gridstorage.cpp
+            if (zone == nullptr)
+            {
+                cout << "Zone ID not found." << endl;
+                continue;
+            }
+            cout << "Enter Timestamp (e.g. 10:00AM): ";
+            cin >> time;
+            cout << "Enter Power Reading (kWh): ";
+            cin >> kwh;
+            double avg = storage.getZoneAverageUsage(id); // gets moving average from Dynamic Array in Gridstorage.cpp
+            storage.addEnergyLog(Energylog(id, time, kwh)); // logs reading and updates load in Gridstorage.cpp
+            analytics.archiveZoneBST(*zone); // updates BST record in Usageanalytics.cpp
+            analytics.indexZoneAVL(*zone); // updates AVL index in Usageanalytics.cpp
+            optimizer.updateVertexLoad(id, kwh); // updates Graph vertex and Max-Heap in Loadoptimizer.cpp
+            cout << "Reading recorded successfully." << endl;
+            if (avg > 0 && kwh > avg * 1.25)
+            {
+                cout << "AI Anomaly Alert: Usage spiked above average (" << avg << " kWh)!" << endl;
+            }
+        }
+        else if (choice == 3)
+        {
+            int id;
+            cout << "Enter Zone ID: ";
+            cin >> id;
+            storage.displayLogsByZone(id); // prints Dynamic Array logs from Gridstorage.cpp
+        }
+        else if (choice == 4)
+        {
+            int id;
+            cout << "Enter Zone ID to search in BST: ";
+            cin >> id;
+            Gridzone* found = analytics.findArchivedZone(id); // searches BST in Usageanalytics.cpp
+            if (found != nullptr)
+            {
+                cout << "Found -> Name: " << found->zoneName << " | Load: " << found->currentLoad << " / " << found->maxCapacity << " kW" << endl; // accesses Gridzone fields from Gridmodel.h
+            }
+            else
+            {
+                cout << "Zone not found in archive." << endl;
+            }
+        }
+        else if (choice == 5)
+        {
+            double minLoad, maxLoad;
+            analytics.displaySortedUsageAVL(); // prints in-order AVL traversal from Usageanalytics.cpp
+            cout << "\nEnter Min Load (kW) for range search: ";
+            cin >> minLoad;
+            cout << "Enter Max Load (kW) for range search: ";
+            cin >> maxLoad;
+            analytics.searchUsageRange(minLoad, maxLoad); // runs AVL range query in Usageanalytics.cpp
+        }
+        else if (choice == 6)
+        {
+            optimizer.displayTopLoadZones(); // prints Max-Heap root from Loadoptimizer.cpp
+        }
+        else if (choice == 7)
+        {
+            optimizer.displayGridTopology(); // prints Weighted Graph adjacency list from Loadoptimizer.cpp
+        }
+        else if (choice == 8)
+        {
+            Gridzone peak = optimizer.peekMaxLoad(); // gets highest load Gridzone from Max-Heap in Loadoptimizer.cpp
+            cout << "Checking highest load zone automatically" << endl;
+            optimizer.recommendLoadDistribution(peak.zoneID); // runs AI load-shifting logic in Loadoptimizer.cpp
+        }
+        else if (choice == 9)
+        {
+            cout << "Exiting EnergyMind..." << endl;
+        }
+        else
+        {
+            cout << "Invalid choice. Try again." << endl;
+        }
+    }
+    return 0;
+}
