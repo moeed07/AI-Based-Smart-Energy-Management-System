@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EnergyMind — Smart Energy Management System</title>
+  <meta name="description" content="EnergyMind: a 3D control centre for a four-zone power grid, driven by a C++ engine built on hash tables, dynamic arrays, BST, AVL, max-heap and weighted graph structures." />
+  <meta name="theme-color" content="#06040f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="vendor/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/premium.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/bold.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="preload" as="image" href="assets/hero/doors.webp" />
+  <link rel="preload" as="image" href="assets/hero/overhead.webp" />
+  <link rel="preload" as="image" href="assets/hero/back.webp" />
+  <link rel="preload" as="image" href="assets/hero/mid.webp" />
+  <link rel="preload" as="image" href="assets/hero/front.webp" />
+
+  <!-- every library is served from frontend/vendor so the site works offline -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="vendor/lucide.min.js" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body class="is-intro is-booting">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a class="nav__logo" href="#hero" aria-label="EnergyMind home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2 6 18h8l-2 12 12-16h-8z" /></svg>
+        <span class="em-logo" data-lightning="nav">Energy<b>Mind</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Sections">
+        <a href="#grid" data-nav>Overview</a>
+        <a href="#zones" data-nav>Grid Zones</a>
+        <a href="#intelligence" data-nav>Analytics</a>
+        <a href="#operations" data-nav>Operations</a>
+        <a href="#volt" data-nav>AI Assistant</a>
+        <a href="#control" class="nav__cta" data-nav>Control Room</a>
+        <span class="nav__indicator" aria-hidden="true"></span>
+      </nav>
+      <div class="nav__tools">
+        <button class="engine-pill" id="enginePill" type="button" aria-live="polite" title="Connection to the C++ engine">
+          <span class="engine-pill__dot"></span><span class="engine-pill__text">Connecting…</span>
+        </button>
+        <button class="icon-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+          <i data-lucide="volume-x"></i>
+        </button>
+        <button class="icon-btn nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+    <span class="nav__progress" aria-hidden="true"></span>
+  </header>
+
+  <!-- ============ 1. HERO — layered cinematic opening ============ -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero__stage" id="heroStage">
+      <div class="hl hl--back"><img id="hlBack" alt="" /><canvas class="hl__rain" id="rainCanvas" aria-hidden="true"></canvas><div class="hl__flash" id="skyFlash"></div><div class="hl__shade"></div></div>
+      <div class="hl hl--word">
+        <p class="hero__kicker" data-hero="kicker">Smart energy management system</p>
+        <h1 class="hero__word" id="heroTitle"><span class="em-logo em-logo--hero" data-lightning="hero">EnergyMind</span></h1>
+      </div>
+      <div class="hl hl--mid"><img id="hlMid" alt="" /></div>
+      <div class="hl hl--front" id="hlFrontWrap">
+        <div class="hl__glass" aria-hidden="true"></div>
+        <img id="hlFront" alt="Abdul Rafay and Abdul Moeed at the control-room railing, looking out over the grid" hidden />
+        <svg class="hl__people" id="hlPeople" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14101f" /><stop offset="1" stop-color="#05040a" /></linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a6ff" stop-opacity=".0" /><stop offset=".5" stop-color="#c9a6ff" stop-opacity=".55" /><stop offset="1" stop-color="#c9a6ff" stop-opacity="0" /></linearGradient>
+          </defs>
+          <!-- railing -->
+          <rect x="0" y="520" width="1600" height="8" fill="#1f1a2e" /><rect x="0" y="520" width="1600" height="1.5" fill="#cbb8ff" opacity=".5" />
+          <g fill="#17131f"><rect x="60" y="520" width="7" height="230" /><rect x="360" y="520" width="7" height="230" /><rect x="660" y="520" width="7" height="230" /><rect x="960" y="520" width="7" height="230" /><rect x="1260" y="520" width="7" height="230" /><rect x="1560" y="520" width="7" height="230" /></g>
+          <rect x="0" y="750" width="1600" height="150" fill="url(#coat)" />
+          <!-- two figures seen from behind -->
+          <g id="personR" transform="translate(640 0)">
+            <path d="M-92 900 L-104 640 Q-110 560 -60 535 Q-30 520 0 520 Q30 520 60 535 Q110 560 104 640 L92 900 Z" fill="url(#coat)" />
+            <path d="M-60 535 Q-30 520 0 520 Q30 520 60 535" stroke="url(#rim)" stroke-width="3" fill="none" />
+            <rect x="-17" y="478" width="34" height="48" rx="12" fill="#0b0912" />
+            <ellipse cx="0" cy="452" rx="37" ry="45" fill="#0d0a14" />
+            <path d="M-35 440 Q0 392 35 440" stroke="#c9a6ff" stroke-opacity=".35" stroke-width="2" fill="none" />
+          </g>
+          <g id="personM" transform="translate(905 6)">
+            <path d="M-88 900 L-98 646 Q-104 566 -56 540 Q-28 526 0 526 Q28 526 56 540 Q104 566 98 646 L88 900 Z" fill="url(#coat)" />
+            <path d="M-56 540 Q-28 526 0 526 Q28 526 56 540" stroke="url(#rim)" stroke-width="3" fill="none" />
+            <rect x="-16" y="486" width="32" height="46" rx="12" fill="#0b0912" />
+            <ellipse cx="0" cy="461" rx="35" ry="43" fill="#0d0a14" />
+            <path d="M-33 450 Q0 404 33 450" stroke="#9fe9ff" stroke-opacity=".3" stroke-width="2" fill="none" />
+          </g>
+        </svg>
+        <div class="hl__names" aria-hidden="true"><span data-name-a style="left:40%">Abdul Rafay</span><span data-name-b style="left:56.6%">Abdul Moeed</span></div>
+      </div>
+      <div class="hl hl--overhead" id="hlOverheadWrap"><img id="hlOverhead" alt="" /></div>
+    </div>
+
+    <div class="hero__doors" id="heroDoors" aria-hidden="true">
+      <div class="door door--l"><span class="door__stripe"></span><span class="door__label">GRID ACCESS · SECTOR 04</span></div>
+      <div class="door door--r"><span class="door__stripe"></span><span class="door__label">ENERGYMIND CONTROL</span></div>
+      <div class="door__seam"></div>
+    </div>
+
+    <div class="hero__ui">
+      <div class="wrap hero__bar">
+        <div class="hero__copy" data-hero="copy">
+          <p class="hero__line">Intelligent power. <em>Connected future.</em></p>
+          <div class="hero__cta">
+            <button class="btn btn--primary btn--lg" id="enterBtn" type="button"><span>Enter EnergyMind</span><i data-lucide="arrow-down-right"></i></button>
+            <a class="btn btn--ghost btn--lg" href="#operations"><span>Run an operation</span></a>
+          </div>
+        </div>
+        <aside class="hero__stats" aria-label="Live grid figures" data-hero="stats">
+          <div class="hstat"><span class="hstat__k">Grid load</span><b><span data-hero-stat="load">—</span><small>kW</small></b></div>
+          <div class="hstat"><span class="hstat__k">Utilisation</span><b><span data-hero-stat="util">—</span><small>%</small></b></div>
+          <div class="hstat"><span class="hstat__k">Peak · heap root</span><b class="hstat__name" data-hero-stat="peak">—</b></div>
+        </aside>
+      </div>
+      <button class="hero__skip" id="heroSkip" type="button">Skip intro</button>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- ============ 2. TEAM ============ -->
+    <section class="section team" id="team" aria-labelledby="teamTitle">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span>02</span> Project team</p>
+          <h2 id="teamTitle" class="h2">The minds behind <em>EnergyMind</em></h2>
+          <p class="lede">Engineering a smarter and more sustainable energy future.</p>
+        </header>
+        <div class="team__grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. GLOBAL ENERGY GRID (3D) ============ -->
+    <section class="section grid3d" id="grid" aria-labelledby="gridTitle">
+      <div class="grid3d__stage" id="zones">
+        <div class="grid3d__view">
+          <canvas id="gridCanvas" class="grid3d__canvas" aria-label="Interactive 3D model of the four grid zones and their power lines. Click a zone to inspect it."></canvas>
+          <div id="gridLabels" class="grid3d__labels"></div>
+        </div>
+        <div class="wrap grid3d__overlay">
+          <header class="section__head section__head--overlay">
+            <p class="eyebrow"><span>03</span> Weighted graph · 4 vertices · <b id="edgeCountLabel">4</b> edges</p>
+            <h2 id="gridTitle" class="h2">Global energy grid</h2>
+            <p class="lede">Real-time overview of connected energy infrastructure.</p>
+          </header>
+          <div class="zone-chips" id="zoneChips" role="toolbar" aria-label="Select a zone"></div>
+          <p class="grid3d__hint"><i data-lucide="mouse-pointer-click"></i> Click a district or a chip to open its information centre. Drag to orbit.</p>
+        </div>
+
+        <!-- Zone information centre -->
+        <div class="zone-viewer" id="zoneViewer" data-lenis-prevent>
+          <canvas aria-label="3D model of the selected zone. Drag to rotate, scroll to zoom."></canvas>
+          <div class="zone-viewer__title"><p data-zv-sub>ZONE · 3D MODEL</p><h3 data-zv-title>—</h3></div>
+          <div class="zone-viewer__hud"><span data-zv-load>—</span><span>Drag · rotate</span><span>Scroll · zoom</span><span>Right-drag · pan</span></div>
+        </div>
+        <aside class="zone-panel" id="zonePanel" aria-hidden="true" aria-labelledby="zpName">
+          <div class="zone-panel__inner" data-lenis-prevent>
+            <header class="zone-panel__head">
+              <div>
+                <p class="zone-panel__id">ZONE <span id="zpId">—</span></p>
+                <h3 id="zpName" class="zone-panel__name">—</h3>
+                <p class="status-tag" id="zpStatus">—</p>
+              </div>
+              <button class="icon-btn" id="zpClose" type="button" aria-label="Close zone information centre"><i data-lucide="x"></i></button>
+            </header>
+            <div class="zone-panel__gauge">
+              <svg viewBox="0 0 200 200" class="gauge" aria-hidden="true">
+                <circle cx="100" cy="100" r="84" class="gauge__track" />
+                <circle cx="100" cy="100" r="84" class="gauge__ticks" />
+                <circle cx="100" cy="100" r="84" class="gauge__value" id="zpGauge" />
+              </svg>
+              <div class="gauge__label"><b id="zpUtil">0</b><span>% utilised</span></div>
+            </div>
+            <dl class="kv">
+              <div><dt>Current load</dt><dd><b id="zpLoad">0</b> kW</dd></div>
+              <div><dt>Max capacity</dt><dd><b id="zpCap">0</b> kW</dd></div>
+              <div><dt>Remaining</dt><dd><b id="zpRemain">0</b> kW</dd></div>
+              <div><dt>Readings logged</dt><dd><b id="zpLogs">0</b></dd></div>
+            </dl>
+            <div class="bar" aria-hidden="true"><span id="zpBar"></span><i class="bar__mark" style="left:80%"></i></div>
+            <h4 class="mini-h">Energy reading history <small>Dynamic Array</small></h4>
+            <div class="chart-box chart-box--sm"><canvas id="zpChart" aria-label="Reading history chart"></canvas></div>
+            <h4 class="mini-h">Connected zones <small>Adjacency list</small></h4>
+            <ul class="link-list" id="zpLinks"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 4. ENERGY INTELLIGENCE CENTER ============ -->
+    <!-- ============ CONTROL ROOM (embedded console, same C++ engine) ============ -->
+    <section class="section ctrl" id="control" aria-labelledby="ctrlTitle">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span>04</span> Live console · C++ engine</p>
+          <h2 id="ctrlTitle" class="h2">Control <em>room</em></h2>
+          <p class="lede">Switch zones, drag the dial to log a reading, scan the Max-Heap and run VOLT, all against the running C++ engine.</p>
+        </header>
+      </div>
+      <div class="ctrl__frame">
+        <iframe id="ctrlFrame" src="control-room.html?embed=1" title="EnergyMind control room console"></iframe>
+      </div>
+    </section>
+
+    <section class="section intel" id="intelligence" aria-labelledby="intelTitle">
+      <canvas id="roomCanvas" class="intel__holo" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span>04</span> System-wide analytics</p>
+          <h2 id="intelTitle" class="h2">Energy intelligence center</h2>
+          <p class="lede">Every figure below is computed from the C++ structures after each operation.</p>
+        </header>
+        <div class="intel__layout">
+          <div class="intel__core panel">
+            <svg viewBox="0 0 320 320" class="core-gauge" aria-hidden="true">
+              <defs>
+                <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#00F0FF" /><stop offset=".55" stop-color="#A855F7" /><stop offset="1" stop-color="#FFD600" />
+                </linearGradient>
+              </defs>
+              <circle cx="160" cy="160" r="140" class="core-gauge__ring" />
+              <circle cx="160" cy="160" r="122" class="core-gauge__track" />
+              <circle cx="160" cy="160" r="122" class="core-gauge__value" id="coreGauge" />
+              <circle cx="160" cy="160" r="100" class="core-gauge__inner" />
+            </svg>
+            <div class="core-gauge__label">
+              <span class="tiny">Overall utilisation</span>
+              <b><span data-count="util">0</span><small>%</small></b>
+              <span class="tiny"><span data-count="load">0</span> / <span data-count="cap">0</span> kW</span>
+            </div>
+          </div>
+          <div class="intel__peak panel panel--warn" id="peakCard">
+            <p class="tiny"><i data-lucide="flame"></i> Highest load zone · Max-Heap root</p>
+            <h3 class="peak__name" id="peakName">—</h3>
+            <p class="peak__load"><b data-count="peakLoad">0</b> kW <span>of <span id="peakCap">0</span> kW</span></p>
+            <div class="bar bar--warn"><span id="peakBar"></span><i class="bar__mark" style="left:80%"></i></div>
+            <p class="tiny" id="peakMeta">—</p>
+          </div>
+          <div class="intel__stats">
+            <article class="stat"><i data-lucide="map-pinned"></i><span class="stat__k">Registered zones</span><b data-count="zones">0</b><small>Hash Table</small></article>
+            <article class="stat"><i data-lucide="zap"></i><span class="stat__k">Current consumption</span><b><span data-count="load">0</span><em>kW</em></b><small>Σ zone loads</small></article>
+            <article class="stat"><i data-lucide="battery-full"></i><span class="stat__k">Max grid capacity</span><b><span data-count="cap">0</span><em>kW</em></b><small>Σ capacities</small></article>
+            <article class="stat"><i data-lucide="battery-charging"></i><span class="stat__k">Available capacity</span><b><span data-count="avail">0</span><em>kW</em></b><small>capacity − load</small></article>
+            <article class="stat"><i data-lucide="arrow-down-wide-narrow"></i><span class="stat__k">Lowest load zone</span><b class="stat__txt" id="lowName">—</b><small id="lowLoad">—</small></article>
+            <article class="stat"><i data-lucide="scroll-text"></i><span class="stat__k">Energy logs</span><b data-count="logs">0</b><small>Dynamic Array</small></article>
+            <article class="stat"><i data-lucide="cable"></i><span class="stat__k">Power connections</span><b data-count="edges">0</b><small>Weighted Graph</small></article>
+            <article class="stat"><i data-lucide="activity"></i><span class="stat__k">Zones ≥ 80% load</span><b data-count="hot">0</b><small>optimizer threshold</small></article>
+          </div>
+        </div>
+        <div class="leader panel" data-tilt-off>
+          <div class="leader__head"><h3>Consumption leaderboard</h3><p class="tiny">Ranked by current load · peak marked from the Max-Heap root</p></div>
+          <div class="table-wrap" id="leaderboard"></div>
+        </div>
+        <div class="intel__bars panel">
+          <h3 class="mini-h">Load vs capacity by zone</h3>
+          <div class="chart-box"><canvas id="intelChart" aria-label="Load versus capacity per zone"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. OPERATIONS ============ -->
+    <section class="section ops" id="operations" aria-labelledby="opsTitle">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow"><span>05</span> The original eight-item console menu</p>
+          <h2 id="opsTitle" class="h2">Energy management operations</h2>
+          <p class="lede">Each card runs the matching C++ function and shows the console output it printed.</p>
+        </header>
+        <div class="ops__grid" id="opsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 6. VOLT AI ============ -->
+    <section class="section volt" id="volt" aria-labelledby="voltTitle">
+      <div class="wrap volt__layout">
+        <div class="volt__stage">
+          <canvas id="voltCanvas" class="volt__canvas" aria-label="VOLT, the animated energy assistant"></canvas>
+          <div class="volt__scan" id="voltScan" aria-hidden="true"></div>
+        </div>
+        <div class="volt__side">
+          <header class="section__head" data-reveal>
+            <p class="eyebrow"><span>06</span> Operation 08 · Graph + Max-Heap</p>
+            <h2 id="voltTitle" class="h2">VOLT <em>— energy intelligence assistant</em></h2>
+            <p class="lede">VOLT reads the Max-Heap root, walks its edges in the weighted graph and reports the C++ load-distribution recommendation. It is a rule-based optimizer, not a trained model.</p>
+          </header>
+          <div class="holo" id="voltHolo" aria-live="polite">
+            <div class="holo__steps" id="voltSteps">
+              <span data-step="0">Activate</span><span data-step="1">Read heap root</span><span data-step="2">Scan edges</span><span data-step="3">Recommend</span>
+            </div>
+            <p class="holo__speech" id="voltSpeech">Standing by. Run an analysis and I'll check the highest-load zone.</p>
+            <dl class="holo__grid" id="voltGrid">
+              <div><dt>Target zone</dt><dd id="vTarget">—</dd></div>
+              <div><dt>Utilisation</dt><dd id="vUtil">—</dd></div>
+              <div><dt>Overload status</dt><dd id="vStatus">—</dd></div>
+              <div><dt>Excess load</dt><dd id="vExcess">—</dd></div>
+              <div><dt>Receiving zone</dt><dd id="vReceiver">—</dd></div>
+              <div><dt>Transfer amount</dt><dd id="vTransfer">—</dd></div>
+              <div><dt>Line loss</dt><dd id="vLoss">—</dd></div>
+            </dl>
+            <div class="holo__actions">
+              <button class="btn btn--primary" id="voltRun" type="button"><i data-lucide="scan-line"></i><span>Run load analysis</span></button>
+              <button class="btn btn--ghost" id="voltConsoleBtn" type="button" aria-expanded="false" aria-controls="voltConsole"><i data-lucide="terminal"></i><span>Show C++ output</span></button>
+            </div>
+            <pre class="console" id="voltConsole" hidden></pre>
+            <p class="tiny holo__note">A recommendation only: the C++ engine does not move load between zones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <p class="footer__word"><span class="em-logo" data-lightning="footer">EnergyMind</span></p>
+        <p class="tiny">Hash Table · Dynamic Array · BST · AVL Tree · Max-Heap · Weighted Graph</p>
+      </div>
+      <div class="footer__meta">
+        <button class="btn btn--ghost" id="resetBtn" type="button"><i data-lucide="rotate-ccw"></i><span>Reload initial grid</span></button>
+        <p class="tiny" id="footerMode">—</p>
+        <p class="tiny">DSA semester project · Built with C++, Flask, Three.js and GSAP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ OPERATION CONSOLE (dialog) ============ -->
+  <div class="op-dialog" id="opDialog" role="dialog" aria-modal="true" aria-labelledby="opTitle" hidden>
+    <div class="op-dialog__backdrop" data-close></div>
+    <div class="op-dialog__frame">
+      <aside class="op-dialog__rail" id="opRail" aria-label="Operations"></aside>
+      <div class="op-dialog__body">
+        <header class="op-dialog__head">
+          <div>
+            <p class="eyebrow" id="opEyebrow">—</p>
+            <h2 class="h3" id="opTitle">—</h2>
+            <p class="tiny" id="opSub">—</p>
+          </div>
+          <button class="icon-btn" type="button" data-close aria-label="Close operation"><i data-lucide="x"></i></button>
+        </header>
+        <div class="op-dialog__content" id="opContent" data-lenis-prevent></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spike alert -->
+  <div class="spike" id="spikeAlert" role="alert" hidden>
+    <div class="spike__inner">
+      <i data-lucide="triangle-alert"></i>
+      <p class="spike__title">ENERGY SPIKE DETECTED</p>
+      <p class="spike__msg" id="spikeMsg">—</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

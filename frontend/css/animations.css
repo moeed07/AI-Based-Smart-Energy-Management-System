@@ -1,0 +1,27 @@
+/* EnergyMind — keyframes and motion helpers */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@keyframes spin { to { --a: 360deg; transform: rotate(0); } }
+.core-gauge__ring { animation-name: ringSpin; }
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+@keyframes borderSpin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes zap {
+  0% { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 30px #FFD600) brightness(2); }
+  100% { filter: drop-shadow(0 0 18px rgba(0, 200, 255, .35)) drop-shadow(0 0 42px rgba(168, 85, 247, .35)); }
+}
+@keyframes rowFlash { 0% { background: rgba(61, 220, 151, .25); } 100% { background: transparent; } }
+@keyframes alarm { from { opacity: .25; } to { opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes scanY { 0% { top: 5%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 95%; opacity: 0; } }
+.volt__scan.is-on { animation: scanY 1.4s ease-in-out 2; }
+
+/* reveal start states are set by JS (GSAP) so content stays visible without JS */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .intro__word .ch, .intro__sub, .intro__tag, .intro__kicker, .btn--enter { opacity: 1 !important; }
+}

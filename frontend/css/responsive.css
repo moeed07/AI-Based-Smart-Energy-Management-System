@@ -1,0 +1,71 @@
+/* EnergyMind — responsive layer */
+@media (max-width: 1180px) {
+  .ops__grid { grid-template-columns: repeat(2, 1fr); }
+  .intel__layout { grid-template-columns: 1fr; }
+  .intel__core { grid-row: auto; min-height: 380px; }
+  .intel__stats { grid-template-columns: repeat(2, 1fr); }
+  .op-grid { grid-template-columns: 1fr; }
+  .volt__layout { grid-template-columns: 1fr; }
+  .volt__stage { height: 56vh; }
+}
+
+@media (max-width: 920px) {
+  .nav__burger { display: inline-grid; }
+  .nav__links {
+    position: fixed; inset: var(--nav-h) 0 auto 0; height: calc(100vh - var(--nav-h));
+    flex-direction: column; padding: 30px var(--pad); gap: 6px;
+    background: rgba(3, 11, 24, .97); backdrop-filter: blur(16px);
+    transform: translateY(-110%); transition: transform .45s var(--ease); visibility: hidden;
+  }
+  .nav__links.is-open { transform: none; visibility: visible; }
+  .nav__links a { font-family: var(--f-display); font-size: 22px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .nav__indicator { display: none; }
+  .engine-pill__text { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .op-dialog { padding: 0; }
+  .op-dialog__frame { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100%; border-radius: 0; }
+  .op-dialog__rail { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; }
+  .rail-btn { width: auto; white-space: nowrap; }
+  .rail-btn small { display: none; }
+  .op-dialog__head, .op-dialog__content { padding-left: 18px; padding-right: 18px; }
+
+  /* the grid: model on top, panel below */
+  .grid3d__stage { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .grid3d__view { position: relative; inset: auto; height: 68vh; min-height: 420px; order: 2; }
+  .grid3d__overlay { position: relative; order: 1; padding-bottom: 16px; }
+  .grid3d__hint { margin-top: 14px; padding-bottom: 0; }
+  .zone-panel { position: relative; order: 3; top: auto; right: auto; bottom: auto; width: 100%; padding: 0 var(--pad) 40px; transform: none; display: none; }
+  .zone-panel.is-open { display: block; }
+  .zone-panel__inner { height: auto; }
+  .heap-hero { grid-template-columns: 1fr; }
+  .heap-hero .kv { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .section { padding: calc(var(--nav-h) + 32px) 0 72px; }
+  .team__grid, .ops__grid { grid-template-columns: 1fr; }
+  .member__inner { min-height: 0; padding: 26px; }
+  .member__avatar { width: 104px; height: 104px; }
+  .intel__stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { min-height: 120px; padding: 14px 12px; }
+  .stat b { font-size: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .btn { width: 100%; justify-content: center; }
+  .icon-btn.nav__burger, .icon-btn { width: 44px; }
+  .engine-pill { display: none; }
+  .intro__sub { letter-spacing: .22em; }
+  .holo__grid { grid-template-columns: 1fr; }
+  .holo__grid > div:last-child { grid-column: auto; }
+  .buckets { grid-template-columns: repeat(16, 1fr); row-gap: 20px; }
+  .footer__meta { justify-items: start; }
+  .op-card { min-height: 0; }
+  .net3d { height: 320px; }
+  .zlabel { font-size: 10px; padding: 4px 7px; }
+  .zlabel b { font-size: 11px; }
+  .elabel { display: none; }
+}
+
+@media (min-width: 921px) and (max-width: 1100px) {
+  .nav__links a { padding: 10px 8px; font-size: 12px; letter-spacing: .08em; }
+  .engine-pill__text { display: none; }
+}
