@@ -1,0 +1,4 @@
+.vscode/
+bridge/build/
+*.exe
+__pycache__/
