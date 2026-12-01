@@ -1,163 +1,131 @@
-# ⚡ AI-Inspired Smart Energy Management System
+# EnergyMind — Smart Energy Management System
 
-An **AI-inspired Smart Energy Management System** built from scratch in **C++** using **6 custom Data Structures** (**Weighted Graph, Max-Heap, AVL Tree, Binary Search Tree, Hash Table, and Dynamic Array**). The system acts as an intelligent digital controller for a city's electrical grid—monitoring real-time power consumption, logging and archiving zone data, detecting usage anomalies, and generating smart load-balancing recommendations across grid zones.
+A DSA semester project: a C++ engine (Hash Table, Dynamic Array, BST, AVL Tree, Max-Heap, Weighted Graph) with a cinematic 3D web interface on top.
 
----
-
-## 💡 What Does This Project Do? (Simple Explanation)
-
-Imagine a big city divided into different neighborhoods, called **Grid Zones**. Every neighborhood needs electricity to keep homes, schools, and hospitals running.
-
-Sometimes, one neighborhood suddenly uses *way* too much electricity—like on a very hot afternoon when every air conditioner turns on at once. If nobody helps, that neighborhood's power lines can overload and cause a blackout. Meanwhile, another neighborhood nearby might have plenty of extra electricity sitting unused.
-
-This program acts like a **smart traffic controller for electricity**:
-1. **Watches & Logs the Power (Monitoring):** Keeps track of every grid zone by ID and records a running log of power usage.
-2. **Organizes & Analyzes History (Analytics & Archiving):** Sorts zones by load for fast range queries, calculates zone averages, detects anomalies, and archives old zones for quick lookup.
-3. **Recommends Smart Fixes (Load Optimization):** Instantly finds the highest-load zone and scans connected neighbors to recommend the smartest way to redistribute power.
-
----
-
-## ✨ Key Features
-
-* **Instant Zone Management:** Add or find any grid zone by its unique ID in constant average time.
-* **Fast Usage Logging & Averages:** Append power logs seamlessly and scan zone logs to compute averages and spot anomalies.
-* **Archived Zone Lookup:** Keep retired or archived zones searchable in an organized tree structure.
-* **Load-Based Range Queries:** Insert zones by load into a self-balancing tree to quickly query all zones falling within a specific power range.
-* **Instant Peak-Load Detection:** Peek at the most heavily loaded grid zone immediately to prioritize critical areas.
-* **Graph-Based Load Recommendations:** Scan connected neighbor zones in the weighted power graph to recommend safe, efficient load transfers.
-* **100% Custom Data Structures:** Built from the ground up to demonstrate core Data Structures and Algorithms (DSA) engineering.
-
----
-
-## 🧠 The 6 Custom Data Structures & Where They Live
-
-Instead of dumping all information into one slow list, the system uses **6 specialized custom Data Structures**, each tailored to specific operations:
-
-| # | Data Structure | Simple Analogy | Core Operations in This Project | Time Complexity | Where It Is Used |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **Hash Table** | **Magic Labeled Lockers** — use a zone's ID to jump straight to its locker in one step. | **Add / find zone by ID** for instant active grid management. | $O(1)$ avg | `Gridstorage.h`, `Gridstorage.cpp` |
-| **2** | **Dynamic Array** | **A Stretchy Backpack** — expands automatically as more logs are added. | **Append log** entries continuously and run **zone average / logs by zone** scans. | $O(1)$ amortized (append)<br>$O(n)$ (scan) | `Gridmodel.h`, `Gridstorage.h`, `Gridstorage.cpp`, `Usageanalytics.h`, `Usageanalytics.cpp` |
-| **3** | **Binary Search Tree (BST)** | **A Sorted Bookshelf** — smaller keys go left, larger keys go right. | **Search archived zone** records quickly without scanning every historical entry. | $O(\log n)$ avg<br>$O(n)$ worst | `Usageanalytics.h`, `Usageanalytics.cpp` |
-| **4** | **AVL Tree** | **A Self-Balancing Bookshelf** — automatically rotates itself so searches stay fast. | **Insert by load** to maintain sorted power levels and execute **range queries** across load thresholds. | $O(\log n)$ (insert)<br>$O(\log n + k)$ (range query) | `Usageanalytics.h`, `Usageanalytics.cpp` |
-| **5** | **Max-Heap** | **An Emergency Room Line** — the highest-load zone always stays right at the front. | Peek the **highest-load zone** instantly and perform **push / pop** updates as loads change. | $O(1)$ (peek)<br>$O(\log n)$ (push / pop) | `Loadoptimizer.h`, `Loadoptimizer.cpp` |
-| **6** | **Weighted Graph** | **A City Map with Cable Limits** — dots are zones and weighted lines are power connections. | Generate **load recommendations** using a **graph neighbor scan** across connected zones. | $O(\text{deg} \times V)$ | `Gridmodel.h`, `Loadoptimizer.h`, `Loadoptimizer.cpp` |
-
-### ⏱️ Operations & Complexity Summary
-
-| Operation | Data Structure | Time Complexity |
-| :--- | :--- | :--- |
-| **Add / find zone by ID** | Hash Table | $O(1)$ avg |
-| **Append log** | Dynamic Array | $O(1)$ amortized |
-| **Zone average / logs by zone** | Dynamic Array scan | $O(n)$ |
-| **Search archived zone** | BST | $O(\log n)$ avg, $O(n)$ worst |
-| **Insert by load** | AVL Tree | $O(\log n)$ |
-| **Range query** | AVL Tree | $O(\log n + k)$ |
-| **Highest-load zone** | Max-Heap peek | $O(1)$ |
-| **Push / pop** | Max-Heap | $O(\log n)$ |
-| **Load recommendation** | Graph neighbor scan | $O(\text{deg} \times V)$ |
-
----
-
-## 🧩 Core Logic & Module-by-Module Breakdown
-
-The project is cleanly divided into **5 logical modules** (8 core C++ source and header files):
-
-### 1. Grid Model (`Gridmodel.h`)
-* **The Blueprint:** Defines the fundamental structures of the smart grid—what a **Grid Zone** holds (ID, current load, max capacity, status), how **Weighted Graph** connections (edges) link zones together, and how power usage log entries are structured.
-
-### 2. Grid Storage (`Gridstorage.h` & `Gridstorage.cpp`)
-* **The Memory Engine:** Manages active grid zones and log collections in memory.
-* Uses a **Hash Table** to **add and find zones by ID** in $O(1)$ average time.
-* Uses a **Dynamic Array** to **append logs** in $O(1)$ amortized time and support sequential log storage.
-
-### 3. Load Optimizer (`Loadoptimizer.h` & `Loadoptimizer.cpp`)
-* **The Smart Brain:** Identifies overloaded zones and recommends optimal load redistribution.
-* Uses a **Max-Heap** to peek the **highest-load zone** in $O(1)$ time and update priorities via **push / pop** in $O(\log n)$ time.
-* Uses a **Weighted Graph** to run a **graph neighbor scan** ($O(\text{deg} \times V)$) and generate actionable **load recommendations** between connected zones.
-
-### 4. Usage Analytics (`Usageanalytics.h` & `Usageanalytics.cpp`)
-* **The Detective & Reporter:** Analyzes historical consumption, detects anomalies, and handles archived data.
-* Uses a **Dynamic Array scan** ($O(n)$) to compute **zone averages** and filter **logs by zone**.
-* Uses a **BST** to **search archived zones** ($O(\log n)$ avg, $O(n)$ worst).
-* Uses an **AVL Tree** to **insert zones by load** ($O(\log n)$) and perform fast **range queries** ($O(\log n + k)$) to pinpoint zones operating within specific consumption bands.
-
-### 5. Control Panel (`main.cpp`)
-* **The Command Center:** Connects all backend modules together into an interactive, user-friendly console interface.
-* Lets the user add zones, connect power lines, append usage logs, query load ranges, inspect archived zones, and run live load-balancing recommendations.
-
----
-
-## 🔄 How the System Works (Step-by-Step Flow)
-
-```text
-  [ User Input / Grid Simulation (main.cpp) ]
-                      │
-                      ▼
-  [ Store Zones & Logs (Gridstorage: Hash Table + Dynamic Array) ]
-                      │
-          ┌───────────┴───────────┐
-          ▼                       ▼
-[ Analytics & Archiving ]     [ Load Optimization ]
-  (Usageanalytics:              (Loadoptimizer:
-   Dynamic Array Scan +          Max-Heap Peek/Push/Pop +
-   BST Archive + AVL Range)      Weighted Graph Neighbor Scan)
-          │                       │
-          └───────────┬───────────┘
-                      ▼
-     [ Load Recommendations & Usage Reports ]
+```
+Browser (HTML/CSS/JS, Three.js, GSAP, Chart.js)
+        │  fetch /api/...  (JSON)
+        ▼
+server/app.py  (Flask integration layer — holds no grid data)
+        │  one long-running process, stdin/stdout, one JSON line per request
+        ▼
+bridge/build/EnergyBridge.exe
+        └─ links the ORIGINAL Gridstorage.cpp, Usageanalytics.cpp, Loadoptimizer.cpp
+           and main.cpp (for loadInitialGrid), and calls the original functions
 ```
 
----
+## Run it
 
-## 📁 Project Structure
+Requirements: Windows with Visual Studio (C++ workload; the project already builds with `cl.exe`) and Python 3.
 
-```text
-DSA-Semester Project/
-├── .vscode/                 # VS Code compiler & debugger settings
-├── output/                  # Directory for program output/exports
-├── Gridmodel.h              # Core grid data structures & blueprints
-├── Gridstorage.h            # Storage manager interface
-├── Gridstorage.cpp          # Hash Table & Dynamic Array storage logic
-├── Loadoptimizer.h          # Load balancing interface
-├── Loadoptimizer.cpp        # Max-Heap & Weighted Graph optimization logic
-├── Usageanalytics.h         # Analytics & anomaly detection interface
-├── Usageanalytics.cpp       # Dynamic Array scan, BST & AVL Tree analytics
-├── main.cpp                 # Interactive console menu & entry point
-└── final.exe                # Pre-compiled Windows executable
+**One click:** double-click `run.bat`. It builds the bridge the first time, installs Flask if missing, starts the server and opens http://127.0.0.1:5000.
+
+**Step by step:**
+
+```powershell
+python -m pip install flask
+.\bridge\build.bat
+python server\app.py
 ```
 
----
+Then open http://127.0.0.1:5000. Stop with `Ctrl+C`.
 
-## 👥 Team & Workload Distribution (50/50 Split)
+The original console program still builds and runs exactly as before (VS Code task "Build Complete DSA Project", output in `output\main.exe`).
 
-To maintain a fair and equal workload across both **implementation effort** and **algorithmic complexity**, the core modules are divided evenly between **Rafay** and **Moeed**:
+## What changed in the C++ code
 
-| Team Member | Assigned Modules | Core Responsibilities & Demo Focus |
-| :--- | :--- | :--- |
-| **Rafay** | **Gridmodel**<br>**Gridstorage**<br>**Loadoptimizer** | Core grid blueprints, **Hash Table** zone lookup, **Dynamic Array** log storage, **Max-Heap** peak-load prioritization, and **Weighted Graph** neighbor-scan load recommendations. |
-| **Moeed** | **Usageanalytics**<br>**main** | **Dynamic Array** zone averages & log filtering, **BST** archived zone search, **AVL Tree** load insertion & range queries, anomaly reporting, and full CLI system integration. |
+Only one line was added to each of `Gridstorage.h`, `Usageanalytics.h` and `Loadoptimizer.h`:
 
----
-
-## 🚀 How to Run the Project
-
-### Option 1: Run Immediately (Windows)
-Open your terminal inside the `DSA-Semester Project/` folder and run the pre-compiled executable:
-```bash
-./final.exe
+```cpp
+friend class EnergyBridge; // read-only access for the web integration layer
 ```
 
-### Option 2: Compile From Scratch
-Make sure you have a C++ compiler such as **g++ (MinGW)** installed, then compile all source files together:
-```bash
-g++ main.cpp Gridstorage.cpp Loadoptimizer.cpp Usageanalytics.cpp -o final.exe
-./final.exe
+This lets `bridge/EnergyBridge.cpp` read the internal arrays and nodes so the website can draw the real trees, heap, hash buckets and adjacency lists. No algorithm or menu logic was changed. Copies of the three headers from before the change are in `_original_backup/`.
+
+`main.cpp` is compiled a second time for the bridge with `/Dmain=energymind_console_main`, so `loadInitialGrid()` is reused unchanged. Menu choice 2 (add reading) is a block inside `main()`, so the bridge repeats those exact calls in the same order: `getZoneAverageUsage → addEnergyLog → archiveZoneBST → indexZoneAVL → updateVertexLoad`, then the same `avg * 1.25` spike test.
+
+## The eight operations
+
+| # | Menu item | Structure | C++ called | Web view |
+|---|---|---|---|---|
+| 1 | Display All Grid Zones | Hash Table | `displayAllZones()` | zone table, 31-bucket table with chains |
+| 2 | Add Energy Reading & Detect Spike | Dynamic Array | `addEnergyLog()` + BST/AVL/Graph/Heap updates | form, array cells (shows resize), spike alert |
+| 3 | View Energy Logs | Dynamic Array | `displayLogsByZone()`, `getZoneAverageUsage()` | line chart, entries, count, average |
+| 4 | Search Archived Zone | BST | `findArchivedZone()` | animated traversal on the real BST |
+| 5 | Usage Ranking & Range Query | AVL Tree | `displaySortedUsageAVL()`, `searchUsageRange()` | AVL drawing with height/balance, ranking, range trace |
+| 6 | Highest Load Zone | Max-Heap | `displayTopLoadZones()` | heap tree + array, root highlighted |
+| 7 | Power Grid Connections | Weighted Graph | `displayGridTopology()` | interactive 3D network, adjacency list, line inspector |
+| 8 | AI Load Distribution | Graph + Max-Heap | `peekMaxLoad()` + `recommendLoadDistribution()` | VOLT assistant sequence and holographic panel |
+
+Every operation panel also shows the text the C++ function printed ("C++ console output").
+
+## API
+
+| Method | Path | C++ |
+|---|---|---|
+| GET | `/api/state` | full snapshot of every structure |
+| GET | `/api/ops/1` | op 1 |
+| POST | `/api/ops/2` `{zoneId, timestamp, kwh}` | op 2 |
+| GET | `/api/ops/3/<id>` | op 3 |
+| GET | `/api/ops/4/<id>` | op 4 |
+| GET | `/api/ops/5?min=&max=` | op 5 |
+| GET | `/api/ops/6` | op 6 |
+| GET | `/api/ops/7` | op 7 |
+| GET | `/api/ops/8` | op 8 (plus the printed recommendation parsed into fields) |
+| POST | `/api/reset` | rebuild with `loadInitialGrid()` |
+
+## Demo mode
+
+If the page cannot reach the API (for example it is opened from another static server), it switches to **Demo mode**: the nav pill turns yellow, a notice appears, and every console box is labelled "DEMO MODE — JavaScript mirror of the C++ logic, not the C++ engine". `frontend/js/demo-engine.js` is a line-by-line JavaScript copy of the C++ logic kept only for this case. With the server running, demo mode is never used.
+
+## Frontend files
+
+```
+frontend/
+  index.html
+  css/style.css, animations.css, responsive.css
+  js/main.js          boot, smooth scroll, nav
+  js/api.js           API client, shared state store, derived values
+  js/demo-engine.js   offline fallback (clearly labelled)
+  js/intro.js         cinematic opening
+  js/scenes.js        3D global energy grid
+  js/zones.js         procedural Industrial / Residential / Commercial / University models
+  js/dashboard.js     Energy Intelligence Center + zone information centre
+  js/operations.js    the eight operations
+  js/structures.js    SVG trees and heap
+  js/network3d.js     3D graph for operation 7
+  js/ai-assistant.js  VOLT
+  js/holo-room.js     hologram control room behind the intelligence center
+  js/choreography.js  every scroll-linked and reveal animation (GSAP ScrollTrigger + Lenis)
+  js/charts.js, sound.js, ui.js, team.js
 ```
 
----
+**Team:** Abdul Moeed and Abdul Rafay. Edit roles or add photos in `frontend/js/team.js`.
 
-## 🛠️ Tech Stack
+Libraries load from the jsDelivr CDN (Three.js 0.170, GSAP 3.12, Lenis, Chart.js 4, Lucide), so the first load needs internet.
 
-* **Language:** C++
-* **IDE:** Visual Studio Code
-* **Core Concepts:** Custom Data Structures (Hash Table, Dynamic Array, BST, AVL Tree, Max-Heap, Weighted Graph), Range Queries, Archival Search, Peak-Load Prioritization, and Graph-Based Load Recommendations.
+## Known limitations
+
+- **Readings live in memory.** The C++ program never saved to disk, so restarting the server resets to the initial grid (as restarting `main.exe` does).
+- **AVL keeps older entries.** The original menu re-inserts a zone into the AVL after each reading without deleting its old node (the tree is keyed by load). The site shows the AVL as it really is and marks those older entries.
+- **Recommendations are not applied.** `recommendLoadDistribution()` only prints advice; neither the C++ nor the website moves load between zones.
+- **"AI" is algorithmic.** VOLT presents the C++ rule (80% trigger, 75% safe level, 80% neighbour ceiling, lowest-loss line). Its sentences are templates filled with those values; no trained model is involved.
+- **Recommendation fields are parsed from printed text**, because `recommendLoadDistribution()` returns `void`. If that function's output wording changes, update `parse_recommendation()` in `server/app.py`.
+- **Timestamps may contain spaces** in the web form ("10:00 AM"), which the console's `cin >> time` could not read.
+- Sound is synthesised in the browser and off by default (speaker button in the nav).
+
+## Round 3: hero layers, photos and offline use
+
+- **Hero images** come from `references/` (your Gemini images). After changing them, run
+  `python tools/prepare_hero_layers.py`. It crops everything to the same 16:9 frame, keys out the green,
+  removes the sky above the city and clears the side glass panels, then writes `frontend/assets/hero/*.webp`.
+  If a generated layer is missing, the page falls back to the `*-placeholder.webp` stock layers.
+- **District photos** are free Unsplash photos; credits are in `frontend/assets/photos/CREDITS.md`.
+- **Offline**: all libraries (Three.js, GSAP, Lenis, Chart.js, Lucide) and fonts (Instrument Serif, Geist,
+  Geist Mono) live in `frontend/vendor/`, so the site needs no internet.
+- New files: `js/hero.js` (layered intro), `js/lightning.js` (lightning on every logo), `js/scenes.js`
+  (photo-wall districts), `js/control-room.js` (3D control room), `css/premium.css`, `css/hero.css`.
+
+## Control Room page
+
+`frontend/control-room.html` (link: **Control Room** in the main nav) is a floating glass console: zone tabs, live topology, a load dial, VOLT balance, a peak monitor and a power-line player. It uses the same `js/api.js`, so with the server running it talks to the C++ engine: dragging the dial logs a reading (Operation 02), the peak monitor reads the Max-Heap root (Operation 06), and VOLT runs Operation 08. The breaker and throttle are visual only.
