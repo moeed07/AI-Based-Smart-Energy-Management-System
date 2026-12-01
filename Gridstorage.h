@@ -16,6 +16,7 @@ struct Hashnode
 
 class Gridstorage // instantiated and used inside main.cpp
 {
+    friend class EnergyBridge;
 private:
     Energylog* logsArray; // uses Energylog from Gridmodel.h
     int logCount;

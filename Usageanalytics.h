@@ -32,6 +32,7 @@ struct Avlnode
 };
 class Usageanalytics // instantiated and used inside main.cpp
 {
+    friend class EnergyBridge;
 private:
     Bstnode* bstRoot;
     Avlnode* avlRoot;
