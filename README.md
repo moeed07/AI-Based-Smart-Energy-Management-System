@@ -1,6 +1,6 @@
 # EnergyMind — Smart Energy Management System
 
-A DSA semester project: a C++ engine (Hash Table, Dynamic Array, BST, AVL Tree, Max-Heap, Weighted Graph) with a cinematic 3D web interface on top.
+A DSA semester project: a C++ engine built on six custom data structures (Hash Table, Dynamic Array, BST, AVL Tree, Max-Heap, Weighted Graph) with a cinematic 3D web interface on top.
 
 ```
 Browser (HTML/CSS/JS, Three.js, GSAP, Chart.js)
@@ -14,23 +14,41 @@ bridge/build/EnergyBridge.exe
            and main.cpp (for loadInitialGrid), and calls the original functions
 ```
 
+## Requirements
+
+- Windows
+- Python 3 (Flask is installed automatically by `run.bat`)
+- One C++ compiler: **MinGW-w64 (g++)** or **Visual Studio / Build Tools (cl.exe)**. `bridge/build.bat` uses g++ if found, otherwise Visual Studio.
+
+No internet is needed: all libraries and fonts are stored in `frontend/vendor/`.
+
 ## Run it
 
-Requirements: Windows with Visual Studio (C++ workload; the project already builds with `cl.exe`) and Python 3.
+**One click:** double-click `run.bat`. It builds the C++ bridge the first time, installs Flask if missing, starts the server and opens the site.
 
-**One click:** double-click `run.bat`. It builds the bridge the first time, installs Flask if missing, starts the server and opens http://127.0.0.1:5000.
+**Step by step (PowerShell, from the project folder):**
 
-**Step by step:**
-
-```powershell
+```
 python -m pip install flask
 .\bridge\build.bat
 python server\app.py
 ```
 
-Then open http://127.0.0.1:5000. Stop with `Ctrl+C`.
+Then open **http://127.0.0.1:8080** (same address on every PC; it only works on the machine running the server). Stop with `Ctrl+C`.
 
-The original console program still builds and runs exactly as before (VS Code task "Build Complete DSA Project", output in `output\main.exe`).
+To use another port: `run.bat 9000`, then open `http://127.0.0.1:9000`.
+
+The original console program is unchanged. Build and run `main.cpp` as before.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Yellow **Demo mode** label, data not from C++ | The bridge did not build. Run `.\bridge\build.bat` and read the error. |
+| `cannot access private member` while building | `Gridstorage.h`, `Usageanalytics.h` and `Loadoptimizer.h` each need `friend class EnergyBridge;` as the first line inside the class. |
+| `No C++ compiler found` | Install MinGW-w64 (g++) or Visual Studio Build Tools, then open a new terminal. |
+| Page opens unstyled or empty | `frontend/vendor/` or `frontend/control-room.html` is missing. Make sure both are committed. |
+| Port already in use | Run `run.bat 9000` (any free port). |
 
 ## What changed in the C++ code
 
@@ -40,9 +58,9 @@ Only one line was added to each of `Gridstorage.h`, `Usageanalytics.h` and `Load
 friend class EnergyBridge; // read-only access for the web integration layer
 ```
 
-This lets `bridge/EnergyBridge.cpp` read the internal arrays and nodes so the website can draw the real trees, heap, hash buckets and adjacency lists. No algorithm or menu logic was changed. Copies of the three headers from before the change are in `_original_backup/`.
+This lets `bridge/EnergyBridge.cpp` read the internal arrays and nodes so the website can draw the real trees, heap, hash buckets and adjacency lists. No algorithm or menu logic was changed.
 
-`main.cpp` is compiled a second time for the bridge with `/Dmain=energymind_console_main`, so `loadInitialGrid()` is reused unchanged. Menu choice 2 (add reading) is a block inside `main()`, so the bridge repeats those exact calls in the same order: `getZoneAverageUsage → addEnergyLog → archiveZoneBST → indexZoneAVL → updateVertexLoad`, then the same `avg * 1.25` spike test.
+`main.cpp` is compiled a second time for the bridge with `-Dmain=energymind_console_main`, so `loadInitialGrid()` is reused unchanged. Menu choice 2 (add reading) is a block inside `main()`, so the bridge repeats those exact calls in the same order: `getZoneAverageUsage → addEnergyLog → archiveZoneBST → indexZoneAVL → updateVertexLoad`, then the same `avg * 1.25` spike test.
 
 ## The eight operations
 
@@ -76,33 +94,40 @@ Every operation panel also shows the text the C++ function printed ("C++ console
 
 ## Demo mode
 
-If the page cannot reach the API (for example it is opened from another static server), it switches to **Demo mode**: the nav pill turns yellow, a notice appears, and every console box is labelled "DEMO MODE — JavaScript mirror of the C++ logic, not the C++ engine". `frontend/js/demo-engine.js` is a line-by-line JavaScript copy of the C++ logic kept only for this case. With the server running, demo mode is never used.
+If the page cannot reach the API (for example it is opened from another static server), it switches to **Demo mode**: the nav pill turns yellow, a notice appears, and every console box is labelled "DEMO MODE — JavaScript mirror of the C++ logic, not the C++ engine". `frontend/js/demo-engine.js` is a JavaScript copy of the C++ logic kept only for this case. With the server running, demo mode is never used.
 
 ## Frontend files
 
 ```
 frontend/
   index.html
-  css/style.css, animations.css, responsive.css
+  control-room.html   embedded 3D control room page
+  css/                style, animations, responsive, premium, hero, bold
   js/main.js          boot, smooth scroll, nav
   js/api.js           API client, shared state store, derived values
   js/demo-engine.js   offline fallback (clearly labelled)
-  js/intro.js         cinematic opening
+  js/intro.js, hero.js, lightning.js   cinematic opening
   js/scenes.js        3D global energy grid
-  js/zones.js         procedural Industrial / Residential / Commercial / University models
+  js/zones.js, zone-viewer.js   zone models and zone viewer
   js/dashboard.js     Energy Intelligence Center + zone information centre
   js/operations.js    the eight operations
   js/structures.js    SVG trees and heap
   js/network3d.js     3D graph for operation 7
   js/ai-assistant.js  VOLT
-  js/holo-room.js     hologram control room behind the intelligence center
-  js/choreography.js  every scroll-linked and reveal animation (GSAP ScrollTrigger + Lenis)
+  js/holo-room.js, control-room.js   control room scenes
+  js/choreography.js, motion.js   scroll-linked animation (GSAP ScrollTrigger + Lenis)
   js/charts.js, sound.js, ui.js, team.js
+  assets/             hero layers, district photos (credits in assets/photos/CREDITS.md), team photos
+  vendor/             Three.js, GSAP, Lenis, Chart.js, Lucide and fonts (offline)
+bridge/               EnergyBridge.cpp + build.bat
+server/               app.py (Flask)
 ```
 
-**Team:** Abdul Moeed and Abdul Rafay. Edit roles or add photos in `frontend/js/team.js`.
+**Team:** Abdul Moeed and Abdul Rafay. Edit roles or photos in `frontend/js/team.js`.
 
-Libraries load from the jsDelivr CDN (Three.js 0.170, GSAP 3.12, Lenis, Chart.js 4, Lucide), so the first load needs internet.
+## Control Room page
+
+`frontend/control-room.html` (link: **Control Room** in the main nav) is a floating glass console: zone tabs, live topology, a load dial, VOLT balance, a peak monitor and a power-line player. It uses the same `js/api.js`, so with the server running it talks to the C++ engine: dragging the dial logs a reading (Operation 02), the peak monitor reads the Max-Heap root (Operation 06), and VOLT runs Operation 08. The breaker and throttle are visual only.
 
 ## Known limitations
 
@@ -113,19 +138,3 @@ Libraries load from the jsDelivr CDN (Three.js 0.170, GSAP 3.12, Lenis, Chart.js
 - **Recommendation fields are parsed from printed text**, because `recommendLoadDistribution()` returns `void`. If that function's output wording changes, update `parse_recommendation()` in `server/app.py`.
 - **Timestamps may contain spaces** in the web form ("10:00 AM"), which the console's `cin >> time` could not read.
 - Sound is synthesised in the browser and off by default (speaker button in the nav).
-
-## Round 3: hero layers, photos and offline use
-
-- **Hero images** come from `references/` (your Gemini images). After changing them, run
-  `python tools/prepare_hero_layers.py`. It crops everything to the same 16:9 frame, keys out the green,
-  removes the sky above the city and clears the side glass panels, then writes `frontend/assets/hero/*.webp`.
-  If a generated layer is missing, the page falls back to the `*-placeholder.webp` stock layers.
-- **District photos** are free Unsplash photos; credits are in `frontend/assets/photos/CREDITS.md`.
-- **Offline**: all libraries (Three.js, GSAP, Lenis, Chart.js, Lucide) and fonts (Instrument Serif, Geist,
-  Geist Mono) live in `frontend/vendor/`, so the site needs no internet.
-- New files: `js/hero.js` (layered intro), `js/lightning.js` (lightning on every logo), `js/scenes.js`
-  (photo-wall districts), `js/control-room.js` (3D control room), `css/premium.css`, `css/hero.css`.
-
-## Control Room page
-
-`frontend/control-room.html` (link: **Control Room** in the main nav) is a floating glass console: zone tabs, live topology, a load dial, VOLT balance, a peak monitor and a power-line player. It uses the same `js/api.js`, so with the server running it talks to the C++ engine: dragging the dial logs a reading (Operation 02), the peak monitor reads the Max-Heap root (Operation 06), and VOLT runs Operation 08. The breaker and throttle are visual only.
